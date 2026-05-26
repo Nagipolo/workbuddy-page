@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张汇源 作品集 | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --bg-surface: #111111;
+  --bg-elevated: #1a1a1a;
+  --text-primary: #e8e0d5;
+  --text-secondary: #a09888;
+  --text-muted: #6b6358;
+  --accent: #c4a265;
+  --accent-light: #d4b87a;
+  --accent-dim: #8a7040;
+  --border: #222222;
+  --border-light: #333333;
+  --overlay: rgba(8,8,8,0.6);
+  --radius: 2px;
+  --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Noto Serif SC', serif;
+  font-weight: 300;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+  mix-blend-mode: difference;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(20px);
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+  mix-blend-mode: normal;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--accent-light);
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--accent-light); }
+.nav-links a:hover::after { width: 100%; }
+.nav-toggle { display: none; }
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('images/slide1_그림_3.jpg') center/cover no-repeat;
+  filter: brightness(0.5);
+  transform: scale(1.05);
+  animation: heroZoom 8s ease-out forwards;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.15); }
+  to { transform: scale(1.05); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(8,8,8,0.8) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.hero-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  opacity: 0;
+  animation: fadeUp 1s 0.6s forwards;
+}
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s forwards;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 1s 1.5s forwards;
+}
+.hero-scroll span {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: var(--accent-dim);
+  margin: 0 auto 8px;
+  animation: scrollPulse 2s infinite;
+}
+.hero-scroll p {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Section Common */
+.section {
+  padding: 120px 48px;
+  position: relative;
+}
+.section-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+.section-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.8;
+  margin-bottom: 64px;
+}
+.section-line {
+  width: 48px;
+  height: 1px;
+  background: var(--accent-dim);
+  margin-bottom: 48px;
+}
+
+/* About Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-image {
+  position: relative;
+}
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.85) contrast(1.05);
+}
+.about-image::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--border-light);
+  z-index: -1;
+  top: 12px; left: 12px;
+}
+.about-info h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+.about-info .meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.about-info .meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.about-info .meta-item .icon {
+  color: var(--accent);
+  font-size: 0.6rem;
+}
+.about-info .skills-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.skill-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin-bottom: 40px;
+}
+.skill-item {
+  padding: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.skill-item h4 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+.skill-item p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.about-quote {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--accent-light);
+  letter-spacing: 0.05em;
+  padding-left: 20px;
+  border-left: 2px solid var(--accent-dim);
+}
+
+/* Divider */
+.divider {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.divider-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-elevated);
+}
+.divider-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.divider-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  font-weight: 300;
+  color: var(--accent-dim);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: -20px;
+}
+.divider-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+.divider-line {
+  width: 1px;
+  height: 60px;
+  background: var(--accent-dim);
+  margin: 24px auto;
+}
+
+/* Gallery */
+.gallery-section {
+  padding: 100px 48px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.gallery-header {
+  margin-bottom: 48px;
+}
+.gallery-header .section-tag { color: var(--accent-light); }
+.gallery-header .section-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  margin-bottom: 8px;
+}
+.gallery-header p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 4px;
+}
+.gallery-grid.masonry {
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: auto;
+  gap: 6px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-elevated);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22,1,0.36,1), filter 0.8s ease;
+  filter: brightness(0.85);
+}
+.gallery-item:hover img {
+  transform: scale(1.03);
+  filter: brightness(1);
+}
+.gallery-item .caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.gallery-item:hover .caption { opacity: 1; }
+.gallery-item .caption h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+.gallery-item .caption span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Span helpers */
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+.gallery-item.span-large {
+  grid-column: span 3;
+  min-height: 500px;
+}
+
+/* Media Works */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+}
+.media-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.media-card:hover { border-color: var(--accent-dim); }
+.media-card img {
+  width: 100%;
+  display: block;
+  filter: brightness(0.8);
+  transition: var(--transition);
+}
+.media-card:hover img { filter: brightness(1); }
+.media-card-body {
+  padding: 24px;
+}
+.media-card-body h4 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.media-card-body p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Achievements */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.achievement-card {
+  text-align: center;
+  padding: 48px 32px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.achievement-card:hover {
+  border-color: var(--accent-dim);
+  transform: translateY(-4px);
+}
+.achievement-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 24px;
+  filter: brightness(0.6);
+  transition: var(--transition);
+}
+.achievement-card:hover img { filter: brightness(0.9); }
+.achievement-card .award-icon {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.achievement-card h4 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.achievement-card p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* Thank You */
+.thankyou {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.thankyou-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-elevated);
+}
+.thankyou-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.thankyou-content .number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12rem;
+  font-weight: 200;
+  color: var(--accent-dim);
+  opacity: 0.08;
+  line-height: 1;
+}
+.thankyou-content h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  margin-top: -40px;
+}
+.thankyou-content .line {
+  width: 1px;
+  height: 80px;
+  background: var(--accent-dim);
+  margin: 32px auto;
+}
+.thankyou-content p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.lightbox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  transform: scale(0.9);
+  transition: transform 0.4s ease;
+}
+.lightbox.active img { transform: scale(1); }
+.lightbox-close {
+  position: absolute;
+  top: 32px; right: 48px;
+  font-size: 2rem;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.lightbox-close:hover { color: var(--accent-light); }
+.lightbox-caption {
+  position: absolute;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  font-family: 'Noto Serif SC', serif;
+}
+
+/* Footer */
+footer {
+  padding: 48px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+footer p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .gallery-grid.masonry { grid-template-columns: repeat(3, 1fr); }
+  .span-large { min-height: 350px !important; }
+  .achievements-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 20px 24px; }
+  .section { padding: 80px 24px; }
+  .gallery-section { padding: 60px 24px; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .gallery-grid { grid-template-columns: 1fr 1fr !important; }
+  .gallery-grid.masonry { grid-template-columns: 1fr 1fr !important; }
+  .span-2, .span-3 { grid-column: span 1 !important; }
+  .span-large { grid-column: span 1 !important; min-height: 300px !important; }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .skill-list { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
+  .section { padding: 60px 16px; }
+  .gallery-section { padding: 40px 16px; }
+}
+
+/* Category tag on gallery items */
+.gallery-item .cat-tag {
+  position: absolute;
+  top: 16px; left: 16px;
+  padding: 4px 12px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-light);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gallery-item:hover .cat-tag { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="nav-logo">ZHY</div>
+  <ul class="nav-links">
+    <li><a href="#about">关于</a></li>
+    <li><a href="#photography">摄影</a></li>
+    <li><a href="#media">融媒</a></li>
+    <li><a href="#achievements">荣誉</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">Photography &amp; Media Portfolio</p>
+    <h1 class="hero-title">张汇源的个人作品集</h1>
+    <p class="hero-subtitle">P O R T F O L I O</p>
+  </div>
+  <div class="hero-scroll">
+    <span></span>
+    <p>SCROLL</p>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <p class="section-tag reveal">01 — 个人简介</p>
+  <h2 class="section-title reveal">关于我</h2>
+  <div class="section-line reveal"></div>
+  
+  <div class="about-grid">
+    <div class="about-image reveal">
+      <img src="images/slide3_图片_1.jpg" alt="个人照片" loading="lazy">
+    </div>
+    <div class="about-info reveal">
+      <h3>大连理工大学 · 新闻与传播硕士</h3>
+      <div class="meta">
+        <div class="meta-item"><span class="icon">◆</span> 大连理工大学 25级新闻与传播硕士在读</div>
+        <div class="meta-item"><span class="icon">◆</span> 电话：18804288390</div>
+        <div class="meta-item"><span class="icon">◆</span> 邮箱：18804288390@163.com</div>
+      </div>
+      
+      <p class="skills-title">专业技能</p>
+      <div class="skill-list">
+        <div class="skill-item">
+          <h4>秀米 &amp; 可画</h4>
+          <p>熟练制作公众号推文，进行视觉创意排版</p>
+        </div>
+        <div class="skill-item">
+          <h4>Photoshop</h4>
+          <p>支持各类视觉海报创意设计及照片后期处理</p>
+        </div>
+        <div class="skill-item">
+          <h4>剪映</h4>
+          <p>熟悉各类剪辑技巧，兼具网感与审美</p>
+        </div>
+        <div class="skill-item">
+          <h4>摄影</h4>
+          <p>人像、采访、自然景观、活动跟拍等经验丰富</p>
+        </div>
+      </div>
+      
+      <p class="about-quote">"通过镜头，我拥抱世界"</p>
+    </div>
+  </div>
+</section>
+
+<!-- Photography Divider -->
+<div class="divider reveal" id="photography">
+  <div class="divider-bg"></div>
+  <div class="divider-content">
+    <div class="divider-number">02</div>
+    <h2 class="divider-title">摄影作品篇</h2>
+    <div class="divider-line"></div>
+    <p class="section-tag" style="font-size:0.7rem;color:var(--text-muted)">自然 · 建筑 · 古迹 · 人像 · 活动</p>
+  </div>
+</div>
+
+<!-- Nature & Animals -->
+<div class="gallery-section" id="nature">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Nature &amp; Wildlife</p>
+    <h2 class="section-title">动植物拍摄</h2>
+    <p>捕捉自然的灵动瞬间，记录生命之美</p>
+  </div>
+  <div class="gallery-grid masonry reveal">
+    <div class="gallery-item span-large" onclick="openLightbox(this)">
+      <img src="images/slide5_图片_1.jpg" alt="动植物摄影" loading="lazy">
+      <div class="cat-tag">WILDLIFE</div>
+      <div class="caption"><h4>自然摄影</h4><span>动植物拍摄</span></div>
+    </div>
+    <div class="gallery-item span-3" onclick="openLightbox(this)">
+      <img src="images/slide5_图片_6.jpg" alt="动植物摄影" loading="lazy">
+      <div class="cat-tag">NATURE</div>
+      <div class="caption"><h4>自然摄影</h4><span>动植物拍摄</span></div>
+    </div>
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide5_图片_9.jpg" alt="动植物摄影" loading="lazy">
+      <div class="cat-tag">FLORA</div>
+      <div class="caption"><h4>植物摄影</h4><span>动植物拍摄</span></div>
+    </div>
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide5_图片_10.jpg" alt="动植物摄影" loading="lazy">
+      <div class="cat-tag">FAUNA</div>
+      <div class="caption"><h4>动物摄影</h4><span>动植物拍摄</span></div>
+    </div>
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide5_图片_16.jpg" alt="动植物摄影" loading="lazy">
+      <div class="cat-tag">MACRO</div>
+      <div class="caption"><h4>微距摄影</h4><span>动植物拍摄</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- City Architecture -->
+<div class="gallery-section" id="city">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Urban &amp; Architecture</p>
+    <h2 class="section-title">城市建筑拍摄</h2>
+    <p>以镜头丈量城市肌理，定格建筑的诗意</p>
+  </div>
+  <div class="gallery-grid masonry reveal">
+    <!-- 图片5 left=65.5 top=88 → 文本框6 left=63.7 "重庆鹅岭二厂视角" -->
+    <div class="gallery-item span-2 span-2r" onclick="openLightbox(this)">
+      <img src="images/slide6_图片_5.jpg" alt="重庆鹅岭二厂视角" loading="lazy">
+      <div class="cat-tag">CHONGQING</div>
+      <div class="caption"><h4>重庆鹅岭二厂视角</h4><span>城市建筑</span></div>
+    </div>
+    <!-- 图片3 left=80.6 top=458 → 文本框4 left=80.6 "杭州西湖景区凉亭" -->
+    <div class="gallery-item span-3" onclick="openLightbox(this)">
+      <img src="images/slide6_图片_3.jpg" alt="杭州西湖景区凉亭" loading="lazy">
+      <div class="cat-tag">HANGZHOU</div>
+      <div class="caption"><h4>杭州西湖景区凉亭</h4><span>城市建筑</span></div>
+    </div>
+    <!-- 图片13 left=881.9 top=63.5 → 文本框8 left=880.7 "大连旅顺老火车站" -->
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide6_图片_13.jpg" alt="大连旅顺老火车站" loading="lazy">
+      <div class="cat-tag">DALIAN</div>
+      <div class="caption"><h4>大连旅顺老火车站</h4><span>城市建筑</span></div>
+    </div>
+    <!-- 图片18 left=645.9 top=65.2 → 文本框7 left=645.9 "沈阳世贸大厦" -->
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide6_图片_18.jpg" alt="沈阳世贸大厦" loading="lazy">
+      <div class="cat-tag">SHENYANG</div>
+      <div class="caption"><h4>沈阳世贸大厦</h4><span>城市建筑</span></div>
+    </div>
+    <!-- 图片1 left=579.5 top=450.7 → 文本框9 left=579.5 "重庆嘉陵江大桥" -->
+    <div class="gallery-item span-3" onclick="openLightbox(this)">
+      <img src="images/slide6_图片_1.jpg" alt="重庆嘉陵江大桥" loading="lazy">
+      <div class="cat-tag">CHONGQING</div>
+      <div class="caption"><h4>重庆嘉陵江大桥</h4><span>城市建筑</span></div>
+    </div>
+    <!-- 新增：大连星海跨海大桥 -->
+    <div class="gallery-item span-3" onclick="openLightbox(this)">
+      <img src="images/_DSC7516_dalian_xinghai_bridge.jpg" alt="大连星海·跨海大桥" loading="lazy">
+      <div class="cat-tag">DALIAN</div>
+      <div class="caption"><h4>大连星海·跨海大桥</h4><span>城市建筑</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Historical Sites -->
+<div class="gallery-section" id="historical">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Heritage &amp; History</p>
+    <h2 class="section-title">古迹拍摄作品</h2>
+    <p>穿越时光的凝视，捕捉历史沉淀之美</p>
+  </div>
+  <div class="gallery-grid masonry reveal">
+    <!-- 图片15 left=843.8 top=87.9 → 文本框7 left=842.1 "北京雍和宫" -->
+    <div class="gallery-item span-large" onclick="openLightbox(this)">
+      <img src="images/slide7_图片_15.jpg" alt="北京雍和宫" loading="lazy">
+      <div class="cat-tag">BEIJING</div>
+      <div class="caption"><h4>北京雍和宫</h4><span>古迹摄影</span></div>
+    </div>
+    <!-- 图片2 left=405.3 top=95.5 → 文本框5 left=408.3 "杭州雷峰塔" -->
+    <div class="gallery-item span-3" onclick="openLightbox(this)">
+      <img src="images/slide7_图片_2.jpg" alt="杭州雷峰塔" loading="lazy">
+      <div class="cat-tag">HANGZHOU</div>
+      <div class="caption"><h4>杭州雷峰塔</h4><span>古迹摄影</span></div>
+    </div>
+    <!-- 图片14 left=843.8 top=382.7 → 文本框8 left=842.1 "北京什刹海" -->
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide7_图片_14.jpg" alt="北京什刹海" loading="lazy">
+      <div class="cat-tag">BEIJING</div>
+      <div class="caption"><h4>北京什刹海</h4><span>古迹摄影</span></div>
+    </div>
+    <!-- 图片4 left=408.3 top=382.7 → 文本框6 left=407.3 "北京故宫正门" -->
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide7_图片_4.jpg" alt="北京故宫正门" loading="lazy">
+      <div class="cat-tag">BEIJING</div>
+      <div class="caption"><h4>北京故宫正门</h4><span>古迹摄影</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Portraits -->
+<div class="gallery-section" id="portraits">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Portraits</p>
+    <h2 class="section-title">人像摄影作品</h2>
+    <p>在光影交错间，捕捉人物最真实的瞬间</p>
+  </div>
+  <div class="gallery-grid masonry reveal">
+    <div class="gallery-item span-large" onclick="openLightbox(this)">
+      <img src="images/slide8_图片_1.jpg" alt="人像摄影" loading="lazy">
+      <div class="cat-tag">PORTRAIT</div>
+      <div class="caption"><h4>人像摄影</h4><span>Portrait</span></div>
+    </div>
+    <div class="gallery-item span-3" onclick="openLightbox(this)">
+      <img src="images/slide8_图片_2.jpg" alt="人像摄影" loading="lazy">
+      <div class="cat-tag">PORTRAIT</div>
+      <div class="caption"><h4>人像摄影</h4><span>Portrait</span></div>
+    </div>
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide8_图片_21.jpg" alt="人像摄影" loading="lazy">
+      <div class="cat-tag">PORTRAIT</div>
+      <div class="caption"><h4>人像摄影</h4><span>Portrait</span></div>
+    </div>
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide8_图片_19.jpg" alt="人像摄影" loading="lazy">
+      <div class="cat-tag">PORTRAIT</div>
+      <div class="caption"><h4>人像摄影</h4><span>Portrait</span></div>
+    </div>
+    <div class="gallery-item span-2" onclick="openLightbox(this)">
+      <img src="images/slide8_图片_20.jpg" alt="人像摄影" loading="lazy">
+      <div class="cat-tag">PORTRAIT</div>
+      <div class="caption"><h4>人像摄影</h4><span>Portrait</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Event Photography -->
+<div class="gallery-section" id="events">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Events</p>
+    <h2 class="section-title">各类活动跟拍经历</h2>
+    <p>包括会议、讲座、新生军训、人物专访等</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide9_图片_1.jpg" alt="活动跟拍" loading="lazy">
+      <div class="caption"><h4>活动跟拍</h4><span>Event Coverage</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide9_图片_2.jpg" alt="活动跟拍" loading="lazy">
+      <div class="caption"><h4>活动跟拍</h4><span>Event Coverage</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide9_图片_3.jpg" alt="活动跟拍" loading="lazy">
+      <div class="caption"><h4>活动跟拍</h4><span>Event Coverage</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide9_图片_4.jpg" alt="活动跟拍" loading="lazy">
+      <div class="caption"><h4>活动跟拍</h4><span>Event Coverage</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Media Works Divider -->
+<div class="divider reveal" id="media">
+  <div class="divider-bg"></div>
+  <div class="divider-content">
+    <div class="divider-number">03</div>
+    <h2 class="divider-title">融媒作品篇</h2>
+    <div class="divider-line"></div>
+    <p class="section-tag" style="font-size:0.7rem;color:var(--text-muted)">深度报道 · 人物采访 · 自媒体创作</p>
+  </div>
+</div>
+
+<!-- Public Account Articles -->
+<div class="gallery-section">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Official Account</p>
+    <h2 class="section-title">公众号推文 · 样图展示</h2>
+    <p>深度报道与创意排版，传递有温度的内容</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide11_图片_1.jpg" alt="公众号推文" loading="lazy">
+      <div class="caption"><h4>深度报道推文</h4><span>公众号作品</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide11_图片_2.jpg" alt="公众号推文" loading="lazy">
+      <div class="caption"><h4>深度报道推文</h4><span>公众号作品</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide11_图片_3.jpg" alt="公众号推文" loading="lazy">
+      <div class="caption"><h4>深度报道推文</h4><span>公众号作品</span></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="images/slide11_图片_4.jpg" alt="公众号推文" loading="lazy">
+      <div class="caption"><h4>深度报道推文</h4><span>公众号作品</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Media Works Gallery -->
+<div class="gallery-section">
+  <div class="gallery-header reveal">
+    <p class="section-tag">Video &amp; New Media</p>
+    <h2 class="section-title">自媒体剪辑尝试</h2>
+    <p>因个人兴趣发布日漫片段剪辑，收获良好反馈</p>
+  </div>
+  <div class="media-grid reveal">
+    <div class="media-card" onclick="openLightbox(this)">
+      <img src="images/slide13_图片_1.jpg" alt="自媒体作品" loading="lazy">
+      <div class="media-card-body">
+        <h4>日漫片段剪辑</h4>
+        <p>自媒体平台发布，创意剪辑与节奏把控的实践</p>
+      </div>
+    </div>
+    <div class="media-card" onclick="openLightbox(this)">
+      <img src="images/slide10_图片_4.jpg" alt="融媒作品" loading="lazy">
+      <div class="media-card-body">
+        <h4>深度报道采访视频</h4>
+        <p>公众号深度报道推文的配套采访视频制作</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Achievements Divider -->
+<div class="divider reveal" id="achievements">
+  <div class="divider-bg"></div>
+  <div class="divider-content">
+    <div class="divider-number">04</div>
+    <h2 class="divider-title">荣誉与获奖</h2>
+    <div class="divider-line"></div>
+  </div>
+</div>
+
+<!-- Achievements -->
+<section class="section">
+  <div class="gallery-header reveal" style="margin-bottom:32px;">
+    <p class="section-tag">Honors &amp; Awards</p>
+    <h2 class="section-title">获奖情况</h2>
+  </div>
+  <div class="achievements-grid reveal">
+    <div class="achievement-card">
+      <img src="images/slide14_图片_2.jpg" alt="优秀学生记者" loading="lazy">
+      <div class="award-icon">✦</div>
+      <h4>优秀学生记者</h4>
+      <p>本科期间任职于学校党组织<br>大学生通讯社<br>荣获"优秀学生记者"称号</p>
+    </div>
+    <div class="achievement-card">
+      <img src="images/slide14_图片_4.jpg" alt="青蓝奖学金" loading="lazy">
+      <div class="award-icon">✦</div>
+      <h4>青蓝奖学金</h4>
+      <p>作为通讯社优秀干部<br>荣获"青蓝奖学金"<br>以表彰卓越的工作表现</p>
+    </div>
+    <div class="achievement-card">
+      <img src="images/slide14_图片_6.jpg" alt="通讯社经历" loading="lazy">
+      <div class="award-icon">✦</div>
+      <h4>大学生通讯社</h4>
+      <p>学校党组织直属通讯社团<br>深度参与校园新闻报道<br>积累了丰富的融媒实战经验</p>
+    </div>
+  </div>
+</section>
+
+<!-- Thank You -->
+<section class="thankyou reveal">
+  <div class="thankyou-bg"></div>
+  <div class="thankyou-content">
+    <div class="number">✦</div>
+    <h2>感谢观看</h2>
+    <div class="line"></div>
+    <p>ZHANG HUIYUAN · PORTFOLIO</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 张汇源 · 个人作品集 · All Rights Reserved</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img src="" alt="" id="lightbox-img">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script>
+// Navigation scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 100);
+});
+
+// Reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Lightbox
+function openLightbox(item) {
+  const img = item.querySelector('img');
+  const caption = item.querySelector('.caption');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  
+  lightboxImg.src = img.src;
+  lightboxCaption.textContent = caption ? caption.querySelector('h4').textContent : '';
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// Smooth reveal stagger for gallery items
+const galleryObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const items = entry.target.querySelectorAll('.gallery-item');
+      items.forEach((item, i) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(30px)';
+        item.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+        setTimeout(() => {
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, i * 100);
+      });
+      galleryObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.gallery-grid.masonry').forEach(grid => galleryObserver.observe(grid));
+</script>
+
+</body>
+</html>
